@@ -27,25 +27,29 @@ Optional:
     - maintenance_schedule (block):
         - preferred_maintenance_window (required)
         - timezone (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     allocated_storage             = number
-    vpc_security_group_ids        = set(string)
-    username                      = string
-    password                      = string
-    vpc_subnet_ids                = set(string)
-    name                          = string
-    db_instance_type              = string
     bucket                        = string
+    db_instance_type              = string
+    name                          = string
     organization                  = string
-    region                        = optional(string)
+    password                      = string
+    username                      = string
+    vpc_security_group_ids        = set(string)
+    vpc_subnet_ids                = set(string)
     db_parameter_group_identifier = optional(string)
     db_storage_type               = optional(string)
     deployment_type               = optional(string)
     network_type                  = optional(string)
     port                          = optional(number)
     publicly_accessible           = optional(bool)
+    region                        = optional(string)
     tags                          = optional(map(string))
     log_delivery_configuration = optional(list(object({
       s3_configuration = optional(list(object({
@@ -57,6 +61,11 @@ EOT
       preferred_maintenance_window = string
       timezone                     = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
 }
 

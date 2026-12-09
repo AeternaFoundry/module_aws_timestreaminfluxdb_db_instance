@@ -2,21 +2,21 @@ resource "aws_timestreaminfluxdb_db_instance" "timestreaminfluxdb_db_instances" 
   for_each = var.timestreaminfluxdb_db_instances
 
   allocated_storage             = each.value.allocated_storage
-  vpc_security_group_ids        = each.value.vpc_security_group_ids
-  username                      = each.value.username
-  password                      = each.value.password
-  vpc_subnet_ids                = each.value.vpc_subnet_ids
-  name                          = each.value.name
-  db_instance_type              = each.value.db_instance_type
   bucket                        = each.value.bucket
+  db_instance_type              = each.value.db_instance_type
+  name                          = each.value.name
   organization                  = each.value.organization
-  region                        = each.value.region
+  password                      = each.value.password
+  username                      = each.value.username
+  vpc_security_group_ids        = each.value.vpc_security_group_ids
+  vpc_subnet_ids                = each.value.vpc_subnet_ids
   db_parameter_group_identifier = each.value.db_parameter_group_identifier
   db_storage_type               = each.value.db_storage_type
   deployment_type               = each.value.deployment_type
   network_type                  = each.value.network_type
   port                          = each.value.port
   publicly_accessible           = each.value.publicly_accessible
+  region                        = each.value.region
   tags                          = each.value.tags
 
   dynamic "log_delivery_configuration" {
@@ -37,6 +37,15 @@ resource "aws_timestreaminfluxdb_db_instance" "timestreaminfluxdb_db_instances" 
     content {
       preferred_maintenance_window = maintenance_schedule.value.preferred_maintenance_window
       timezone                     = maintenance_schedule.value.timezone
+    }
+  }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
     }
   }
 }
